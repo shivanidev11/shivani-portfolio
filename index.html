@@ -1,0 +1,1841 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Shivani Gupta — React Developer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Playfair+Display:ital,wght@0,700;1,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <style>
+    :root {
+      --black: #0a0a0a;
+      --white: #ffffff;
+      --gray-100: #f5f5f5;
+      --gray-200: #e5e5e5;
+      --gray-300: #d4d4d4;
+      --gray-400: #a3a3a3;
+      --gray-500: #737373;
+      --gray-600: #525252;
+      --gray-700: #404040;
+      --gray-800: #262626;
+      --gray-900: #171717;
+      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-serif: 'Playfair Display', Georgia, serif;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; font-size: 16px; }
+
+    body {
+      font-family: var(--font-sans);
+      background: var(--black);
+      color: var(--white);
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    ::selection { background: var(--white); color: var(--black); }
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: var(--black); }
+    ::-webkit-scrollbar-thumb { background: var(--gray-700); border-radius: 3px; }
+
+    .container { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+    .container-narrow { max-width: 800px; margin: 0 auto; padding: 0 24px; }
+
+    /* Navbar */
+    .navbar {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 1000;
+      padding: 0 24px;
+      transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .navbar.scrolled {
+      background: rgba(10, 10, 10, 0.92);
+      backdrop-filter: blur(20px);
+      border-bottom: 1px solid var(--gray-800);
+    }
+    .navbar-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 72px;
+    }
+    .logo {
+      font-size: 18px;
+      font-weight: 800;
+      letter-spacing: -0.5px;
+      color: var(--white);
+      text-decoration: none;
+      cursor: pointer;
+    }
+    .logo span {
+      display: inline-block;
+      width: 6px; height: 6px;
+      background: var(--white);
+      border-radius: 50%;
+      margin-left: 3px;
+      vertical-align: middle;
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 32px;
+      list-style: none;
+    }
+    .nav-links a {
+      color: var(--gray-400);
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 500;
+      transition: color 0.3s;
+      position: relative;
+      cursor: pointer;
+    }
+    .nav-links a:hover { color: var(--white); }
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: -4px; left: 0;
+      width: 0; height: 1px;
+      background: var(--white);
+      transition: width 0.3s;
+    }
+    .nav-links a:hover::after { width: 100%; }
+    .nav-cta {
+      background: var(--white);
+      color: var(--black) !important;
+      padding: 8px 20px;
+      border-radius: 100px;
+      font-size: 14px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: all 0.3s;
+    }
+    .nav-cta:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 4px 20px rgba(255,255,255,0.15);
+    }
+    .nav-cta::after { display: none !important; }
+
+    .menu-toggle {
+      display: none;
+      background: none;
+      border: none;
+      color: var(--white);
+      font-size: 20px;
+      cursor: pointer;
+      padding: 8px;
+    }
+    .mobile-menu {
+      display: none;
+      position: fixed;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background: var(--black);
+      z-index: 999;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 32px;
+      opacity: 0;
+      transition: opacity 0.3s;
+    }
+    .mobile-menu.active {
+      display: flex;
+      opacity: 1;
+    }
+    .mobile-menu a {
+      color: var(--white);
+      text-decoration: none;
+      font-size: 28px;
+      font-weight: 700;
+      letter-spacing: -0.5px;
+      cursor: pointer;
+    }
+    .mobile-close {
+      position: absolute;
+      top: 24px; right: 24px;
+      background: none;
+      border: none;
+      color: var(--white);
+      font-size: 24px;
+      cursor: pointer;
+    }
+
+    /* Hero */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      padding: 120px 0 80px;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-bg-text {
+      position: absolute;
+      top: 50%; left: 50%;
+      transform: translate(-50%, -50%);
+      font-size: clamp(100px, 15vw, 220px);
+      font-weight: 900;
+      color: rgba(255,255,255,0.015);
+      white-space: nowrap;
+      pointer-events: none;
+      user-select: none;
+      letter-spacing: -0.03em;
+    }
+    .hero-content { position: relative; z-index: 2; }
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 16px;
+      border: 1px solid var(--gray-700);
+      border-radius: 100px;
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--gray-400);
+      margin-bottom: 32px;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+    }
+    .hero-badge .dot {
+      width: 6px; height: 6px;
+      background: #22c55e;
+      border-radius: 50%;
+      animation: pulse-dot 2s infinite;
+    }
+    @keyframes pulse-dot {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.4; }
+    }
+    .hero h1 {
+      font-size: clamp(40px, 6vw, 72px);
+      font-weight: 800;
+      line-height: 1.05;
+      letter-spacing: -0.03em;
+      margin-bottom: 24px;
+      max-width: 900px;
+    }
+    .hero h1 .accent {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-weight: 700;
+      color: var(--gray-400);
+    }
+    .hero-description {
+      font-size: 17px;
+      line-height: 1.7;
+      color: var(--gray-400);
+      max-width: 540px;
+      margin-bottom: 40px;
+    }
+    .hero-description strong { color: var(--white); font-weight: 600; }
+    .hero-buttons {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+      align-items: center;
+      margin-bottom: 64px;
+    }
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--white);
+      color: var(--black);
+      padding: 14px 32px;
+      border-radius: 100px;
+      font-size: 15px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: all 0.3s;
+      border: none;
+      cursor: pointer;
+    }
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 30px rgba(255,255,255,0.15);
+    }
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: transparent;
+      color: var(--white);
+      padding: 14px 32px;
+      border-radius: 100px;
+      font-size: 15px;
+      font-weight: 600;
+      text-decoration: none;
+      border: 1px solid var(--gray-700);
+      transition: all 0.3s;
+      cursor: pointer;
+    }
+    .btn-secondary:hover {
+      border-color: var(--white);
+      transform: translateY(-2px);
+    }
+    .hero-stats {
+      display: flex;
+      gap: 48px;
+      padding-top: 48px;
+      border-top: 1px solid var(--gray-800);
+      flex-wrap: wrap;
+    }
+    .hero-stat-number {
+      font-size: 36px;
+      font-weight: 800;
+      letter-spacing: -1px;
+      line-height: 1;
+      margin-bottom: 4px;
+    }
+    .hero-stat-label {
+      font-size: 13px;
+      color: var(--gray-500);
+      font-weight: 500;
+    }
+
+    /* Sections */
+    section { padding: 120px 0; }
+    .section-label {
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 3px;
+      color: var(--gray-500);
+      margin-bottom: 16px;
+    }
+    .section-title {
+      font-size: clamp(32px, 4.5vw, 52px);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.1;
+      margin-bottom: 20px;
+    }
+    .section-subtitle {
+      font-size: 16px;
+      line-height: 1.7;
+      color: var(--gray-400);
+      max-width: 560px;
+      margin-bottom: 64px;
+    }
+
+    /* Marquee */
+    .marquee-section {
+      padding: 40px 0;
+      border-top: 1px solid var(--gray-800);
+      border-bottom: 1px solid var(--gray-800);
+      overflow: hidden;
+    }
+    .marquee-track {
+      display: flex;
+      animation: marquee 30s linear infinite;
+      width: max-content;
+    }
+    .marquee-item {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      padding: 0 40px;
+      white-space: nowrap;
+    }
+    .marquee-item span {
+      font-size: 18px;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      color: var(--gray-500);
+    }
+    .marquee-item .sep {
+      width: 6px; height: 6px;
+      background: var(--gray-700);
+      border-radius: 50%;
+    }
+    @keyframes marquee {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    /* Services */
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2px;
+    }
+    .service-card {
+      background: var(--gray-900);
+      padding: 48px 32px;
+      transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+      position: relative;
+      overflow: hidden;
+    }
+    .service-card:hover {
+      background: var(--white);
+      color: var(--black);
+    }
+    .service-card:hover .service-number { color: var(--gray-400); }
+    .service-card:hover .service-title { color: var(--black); }
+    .service-card:hover .service-desc { color: var(--gray-600); }
+    .service-card:hover .service-icon { color: var(--black); }
+    .service-number {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--gray-700);
+      margin-bottom: 24px;
+      transition: color 0.4s;
+    }
+    .service-icon {
+      font-size: 28px;
+      margin-bottom: 24px;
+      color: var(--gray-400);
+      transition: color 0.4s;
+    }
+    .service-title {
+      font-size: 22px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin-bottom: 12px;
+      transition: color 0.4s;
+    }
+    .service-desc {
+      font-size: 14px;
+      line-height: 1.7;
+      color: var(--gray-500);
+      transition: color 0.4s;
+    }
+
+    /* Projects */
+    .projects-grid { display: grid; gap: 2px; }
+    .project-card {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0;
+      background: var(--gray-900);
+      transition: all 0.4s;
+      overflow: hidden;
+    }
+    .project-card:hover { background: var(--gray-800); }
+    .project-image {
+      aspect-ratio: 4/3;
+      background: var(--gray-800);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      position: relative;
+    }
+    .project-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .project-card:hover .project-image img {
+      transform: scale(1.05);
+    }
+    .project-image-fallback {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 3rem;
+      color: var(--gray-600);
+    }
+    .project-info {
+      padding: 48px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+    .project-tags {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 20px;
+    }
+    .project-tag {
+      font-size: 11px;
+      font-weight: 600;
+      padding: 4px 12px;
+      border: 1px solid var(--gray-700);
+      border-radius: 100px;
+      color: var(--gray-400);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    .project-title {
+      font-size: 28px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-bottom: 12px;
+    }
+    .project-desc {
+      font-size: 14px;
+      line-height: 1.7;
+      color: var(--gray-400);
+      margin-bottom: 24px;
+    }
+    .project-tech {
+      font-size: 12px;
+      color: var(--gray-500);
+      font-weight: 500;
+    }
+    .project-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--white);
+      font-size: 14px;
+      font-weight: 600;
+      margin-top: 16px;
+      text-decoration: none;
+      transition: gap 0.3s;
+    }
+    .project-link:hover { gap: 14px; }
+
+    /* Stats */
+    .stats-section {
+      padding: 100px 0;
+      border-top: 1px solid var(--gray-800);
+      border-bottom: 1px solid var(--gray-800);
+    }
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 48px;
+    }
+    .stat-item { text-align: center; }
+    .stat-number {
+      font-size: 56px;
+      font-weight: 900;
+      letter-spacing: -2px;
+      line-height: 1;
+      margin-bottom: 8px;
+    }
+    .stat-label {
+      font-size: 14px;
+      color: var(--gray-500);
+      font-weight: 500;
+    }
+
+    /* Process */
+    .process-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 32px;
+      position: relative;
+    }
+    .process-grid::before {
+      content: '';
+      position: absolute;
+      top: 24px;
+      left: 60px;
+      right: 60px;
+      height: 1px;
+      background: var(--gray-800);
+    }
+    .process-step {
+      text-align: center;
+      position: relative;
+    }
+    .process-number {
+      width: 48px; height: 48px;
+      border-radius: 50%;
+      background: var(--white);
+      color: var(--black);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+      font-weight: 800;
+      margin: 0 auto 24px;
+      position: relative;
+      z-index: 2;
+    }
+    .process-title {
+      font-size: 18px;
+      font-weight: 700;
+      margin-bottom: 12px;
+      letter-spacing: -0.01em;
+    }
+    .process-desc {
+      font-size: 14px;
+      line-height: 1.7;
+      color: var(--gray-400);
+    }
+
+    /* Tech Stack */
+    .tech-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 2px;
+    }
+    .tech-card {
+      background: var(--gray-900);
+      padding: 40px 28px;
+      text-align: center;
+      transition: all 0.3s;
+    }
+    .tech-card:hover {
+      background: var(--gray-800);
+      transform: translateY(-4px);
+    }
+    .tech-icon {
+      font-size: 36px;
+      margin-bottom: 16px;
+      color: var(--gray-300);
+    }
+    .tech-name {
+      font-size: 15px;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+    .tech-desc {
+      font-size: 13px;
+      color: var(--gray-500);
+      line-height: 1.6;
+    }
+
+    /* Pricing */
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2px;
+    }
+    .pricing-card {
+      background: var(--gray-900);
+      padding: 48px 32px;
+      position: relative;
+      transition: all 0.3s;
+    }
+    .pricing-card:hover { background: var(--gray-800); }
+    .pricing-card.featured {
+      background: var(--white);
+      color: var(--black);
+    }
+    .pricing-card.featured .pricing-name { color: var(--black); }
+    .pricing-card.featured .pricing-price { color: var(--black); }
+    .pricing-card.featured .pricing-desc { color: var(--gray-600); }
+    .pricing-card.featured .pricing-features li { color: var(--gray-700); }
+    .pricing-card.featured .pricing-features i { color: var(--black); }
+    .pricing-card.featured .pricing-label { color: var(--gray-600); }
+    .pricing-label {
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      color: var(--gray-500);
+      margin-bottom: 16px;
+    }
+    .pricing-name {
+      font-size: 24px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-bottom: 8px;
+    }
+    .pricing-price {
+      font-size: 48px;
+      font-weight: 900;
+      letter-spacing: -2px;
+      margin-bottom: 4px;
+    }
+    .pricing-price span {
+      font-size: 16px;
+      font-weight: 500;
+      letter-spacing: 0;
+    }
+    .pricing-desc {
+      font-size: 14px;
+      color: var(--gray-500);
+      margin-bottom: 32px;
+      line-height: 1.5;
+    }
+    .pricing-features {
+      list-style: none;
+      margin-bottom: 32px;
+    }
+    .pricing-features li {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 14px;
+      color: var(--gray-400);
+      padding: 8px 0;
+    }
+    .pricing-features i { font-size: 12px; color: var(--gray-500); }
+    .pricing-btn {
+      width: 100%;
+      padding: 14px;
+      border-radius: 100px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.3s;
+      text-align: center;
+      text-decoration: none;
+      display: block;
+      font-family: var(--font-sans);
+      border: none;
+    }
+    .pricing-btn-outline {
+      background: transparent;
+      border: 1px solid var(--gray-700);
+      color: var(--white);
+    }
+    .pricing-btn-outline:hover {
+      border-color: var(--white);
+      background: var(--white);
+      color: var(--black);
+    }
+    .pricing-btn-filled {
+      background: var(--black);
+      border: 1px solid var(--black);
+      color: var(--white);
+    }
+    .pricing-btn-filled:hover {
+      background: var(--gray-800);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(0,0,0,0.2);
+    }
+
+    /* Trust Section */
+    .trust-section { padding: 120px 0; }
+    .trust-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 2px;
+    }
+    .trust-card {
+      background: var(--gray-900);
+      padding: 48px;
+      transition: all 0.3s;
+    }
+    .trust-card:hover { background: var(--gray-800); }
+    .trust-icon {
+      font-size: 32px;
+      margin-bottom: 24px;
+      color: var(--gray-400);
+    }
+    .trust-title {
+      font-size: 22px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin-bottom: 12px;
+    }
+    .trust-desc {
+      font-size: 15px;
+      line-height: 1.7;
+      color: var(--gray-400);
+    }
+    .trust-highlight {
+      display: inline-block;
+      background: var(--white);
+      color: var(--black);
+      padding: 4px 12px;
+      border-radius: 4px;
+      font-size: 13px;
+      font-weight: 700;
+      margin-top: 16px;
+    }
+
+    /* FAQ */
+    .faq-section {
+      padding: 120px 0;
+      border-top: 1px solid var(--gray-800);
+    }
+    .faq-list { max-width: 760px; }
+    .faq-item { border-bottom: 1px solid var(--gray-800); }
+    .faq-question {
+      width: 100%;
+      background: none;
+      border: none;
+      color: var(--white);
+      font-size: 18px;
+      font-weight: 600;
+      text-align: left;
+      padding: 28px 0;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      letter-spacing: -0.01em;
+      font-family: var(--font-sans);
+    }
+    .faq-question:hover { color: var(--gray-300); }
+    .faq-icon {
+      font-size: 20px;
+      transition: transform 0.3s;
+      flex-shrink: 0;
+      color: var(--gray-500);
+    }
+    .faq-item.active .faq-icon { transform: rotate(45deg); }
+    .faq-answer {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .faq-answer-inner {
+      padding-bottom: 28px;
+      font-size: 15px;
+      line-height: 1.7;
+      color: var(--gray-400);
+    }
+
+    /* Contact */
+    .contact-section {
+      padding: 120px 0;
+      border-top: 1px solid var(--gray-800);
+    }
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+    }
+    .contact-info h2 {
+      font-size: clamp(36px, 5vw, 56px);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.1;
+      margin-bottom: 24px;
+    }
+    .contact-info .contact-desc {
+      font-size: 16px;
+      line-height: 1.7;
+      color: var(--gray-400);
+      margin-bottom: 40px;
+    }
+    .contact-links {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      margin-bottom: 40px;
+    }
+    .contact-link {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      color: var(--gray-300);
+      text-decoration: none;
+      font-size: 15px;
+      font-weight: 500;
+      transition: color 0.3s;
+    }
+    .contact-link:hover { color: var(--white); }
+    .contact-link-icon {
+      width: 40px; height: 40px;
+      border-radius: 50%;
+      border: 1px solid var(--gray-700);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+      transition: all 0.3s;
+    }
+    .contact-link:hover .contact-link-icon {
+      background: var(--white);
+      color: var(--black);
+      border-color: var(--white);
+    }
+    .availability {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .availability-dot {
+      width: 8px; height: 8px;
+      background: #22c55e;
+      border-radius: 50%;
+      animation: pulse-dot 2s infinite;
+    }
+    .availability-text { font-size: 13px; color: var(--gray-500); }
+
+    .contact-form {
+      background: var(--gray-900);
+      padding: 48px;
+      border-radius: 16px;
+    }
+    .form-group { margin-bottom: 24px; }
+    .form-label {
+      display: block;
+      font-size: 12px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: var(--gray-400);
+      margin-bottom: 8px;
+    }
+    .form-input, .form-textarea, .form-select {
+      width: 100%;
+      background: var(--gray-800);
+      border: 1px solid transparent;
+      color: var(--white);
+      padding: 14px 16px;
+      border-radius: 8px;
+      font-size: 15px;
+      font-family: var(--font-sans);
+      transition: all 0.3s;
+      outline: none;
+    }
+    .form-input:focus, .form-textarea:focus, .form-select:focus {
+      border-color: var(--white);
+      background: var(--gray-900);
+    }
+    .form-input::placeholder, .form-textarea::placeholder { color: var(--gray-600); }
+    .form-textarea { min-height: 120px; resize: vertical; }
+    .form-select {
+      appearance: none;
+      cursor: pointer;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath d='M6 8L1 3h10z' fill='%23737373'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 16px center;
+    }
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+    .form-submit {
+      width: 100%;
+      background: var(--white);
+      color: var(--black);
+      padding: 16px;
+      border-radius: 100px;
+      font-size: 15px;
+      font-weight: 700;
+      border: none;
+      cursor: pointer;
+      transition: all 0.3s;
+      font-family: var(--font-sans);
+    }
+    .form-submit:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 30px rgba(255,255,255,0.2);
+    }
+    .form-submit:disabled {
+      opacity: 0.7;
+      cursor: not-allowed;
+    }
+    .form-status {
+      margin-top: 12px;
+      font-size: 14px;
+      text-align: center;
+      color: var(--gray-400);
+    }
+
+    /* Footer */
+    .footer {
+      padding: 48px 0;
+      border-top: 1px solid var(--gray-800);
+    }
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .footer-text { font-size: 13px; color: var(--gray-500); }
+    .footer-links { display: flex; gap: 24px; }
+    .footer-links a {
+      color: var(--gray-500);
+      text-decoration: none;
+      font-size: 13px;
+      transition: color 0.3s;
+    }
+    .footer-links a:hover { color: var(--white); }
+
+    /* Animations */
+    .fade-up {
+      opacity: 0;
+      transform: translateY(40px);
+      transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .fade-up.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .fade-up-delay-1 { transition-delay: 0.1s; }
+    .fade-up-delay-2 { transition-delay: 0.2s; }
+    .fade-up-delay-3 { transition-delay: 0.3s; }
+    .fade-up-delay-4 { transition-delay: 0.4s; }
+
+    /* Cursor glow */
+    .cursor-glow {
+      position: fixed;
+      width: 300px; height: 300px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(255,255,255,0.03) 0%, transparent 70%);
+      pointer-events: none;
+      z-index: 0;
+      transform: translate(-50%, -50%);
+      transition: opacity 0.3s;
+    }
+
+    /* CTA Banner */
+    .cta-banner {
+      padding: 120px 0;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .cta-banner::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: var(--gray-900);
+      z-index: 0;
+    }
+    .cta-banner .container { position: relative; z-index: 2; }
+    .cta-banner h2 {
+      font-size: clamp(36px, 5vw, 64px);
+      font-weight: 900;
+      letter-spacing: -0.03em;
+      line-height: 1.1;
+      margin-bottom: 24px;
+    }
+    .cta-banner p {
+      font-size: 18px;
+      color: var(--gray-400);
+      margin-bottom: 40px;
+      max-width: 560px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    /* Responsive */
+    @media (max-width: 1024px) {
+      .services-grid { grid-template-columns: repeat(2, 1fr); }
+      .tech-grid { grid-template-columns: repeat(3, 1fr); }
+      .stats-grid { grid-template-columns: repeat(2, 1fr); gap: 40px; }
+      .process-grid { grid-template-columns: repeat(2, 1fr); }
+      .process-grid::before { display: none; }
+      .pricing-grid { grid-template-columns: 1fr; }
+      .trust-grid { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 768px) {
+      .nav-links { display: none; }
+      .menu-toggle { display: block; }
+      section { padding: 80px 0; }
+      .hero { min-height: auto; padding: 140px 0 80px; }
+      .hero-stats { gap: 32px; flex-wrap: wrap; }
+      .hero-stat-number { font-size: 28px; }
+      .services-grid { grid-template-columns: 1fr; }
+      .tech-grid { grid-template-columns: repeat(2, 1fr); }
+      .project-card { grid-template-columns: 1fr; }
+      .project-info { padding: 32px; }
+      .stats-grid { grid-template-columns: repeat(2, 1fr); gap: 32px; }
+      .stat-number { font-size: 42px; }
+      .process-grid { grid-template-columns: 1fr; gap: 40px; }
+      .trust-card { padding: 32px; }
+      .contact-grid { grid-template-columns: 1fr; gap: 48px; }
+      .contact-form { padding: 32px; }
+      .form-row { grid-template-columns: 1fr; }
+      .footer-inner { flex-direction: column; gap: 16px; text-align: center; }
+    }
+
+    @media (max-width: 480px) {
+      .hero h1 { font-size: 36px; }
+      .hero-buttons { flex-direction: column; }
+      .btn-primary, .btn-secondary { width: 100%; justify-content: center; }
+    }
+  
+    .trust-photo-wrap {
+      display: flex;
+      align-items: center;
+      gap: 48px;
+      margin-bottom: 64px;
+      flex-wrap: wrap;
+    }
+    .trust-photo {
+      width: 160px;
+      height: 160px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid var(--gray-800);
+      flex-shrink: 0;
+    }
+    .trust-photo-text {
+      flex: 1;
+      min-width: 260px;
+    }
+    .trust-photo-text h3 {
+      font-size: 24px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-bottom: 8px;
+    }
+    .trust-photo-text p {
+      font-size: 15px;
+      color: var(--gray-400);
+      line-height: 1.6;
+    }
+    @media (max-width: 768px) {
+      .trust-photo-wrap { gap: 24px; }
+      .trust-photo { width: 120px; height: 120px; }
+    }
+
+  </style>
+</head>
+<body>
+  <div class="cursor-glow" id="cursorGlow"></div>
+
+  <!-- Navbar -->
+  <nav class="navbar" id="navbar">
+    <div class="navbar-inner">
+      <a class="logo" onclick="scrollToTop(); return false;">shivani<span></span></a>
+      <ul class="nav-links">
+        <li><a onclick="scrollToSection('services')">Services</a></li>
+        <li><a onclick="scrollToSection('projects')">Work</a></li>
+        <li><a onclick="scrollToSection('process')">Process</a></li>
+        <li><a onclick="scrollToSection('pricing')">Pricing</a></li>
+        <li><a onclick="scrollToSection('trust')">Why Me</a></li>
+        <li><a onclick="scrollToSection('faq')">FAQ</a></li>
+        <li><a href="https://wa.me/917703824378" target="_blank" class="nav-cta"><i class="fa-brands fa-whatsapp" style="margin-right:6px;"></i>Chat on WhatsApp</a></li>
+      </ul>
+      <button class="menu-toggle" id="menuToggle" aria-label="Open menu">
+        <i class="fa-solid fa-bars"></i>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Mobile Menu -->
+  <div class="mobile-menu" id="mobileMenu">
+    <button class="mobile-close" id="mobileClose" aria-label="Close menu">
+      <i class="fa-solid fa-xmark"></i>
+    </button>
+    <a onclick="scrollToSection('services'); closeMobileMenu();">Services</a>
+    <a onclick="scrollToSection('projects'); closeMobileMenu();">Work</a>
+    <a onclick="scrollToSection('process'); closeMobileMenu();">Process</a>
+    <a onclick="scrollToSection('pricing'); closeMobileMenu();">Pricing</a>
+    <a onclick="scrollToSection('trust'); closeMobileMenu();">Why Me</a>
+    <a onclick="scrollToSection('faq'); closeMobileMenu();">FAQ</a>
+    <a href="https://wa.me/917703824378" target="_blank" onclick="closeMobileMenu();"><i class="fa-brands fa-whatsapp" style="margin-right:8px;"></i>Chat on WhatsApp</a>
+  </div>
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="hero-bg-text">SHIVANI</div>
+    <div class="container">
+      <div class="hero-content">
+        <div class="hero-badge fade-up">
+          <span class="dot"></span>
+          Available for new projects
+        </div>
+        <h1 class="fade-up fade-up-delay-1">
+          I build websites &<br>
+          apps for <span class="accent">small</span><br>
+          businesses.
+        </h1>
+        <p class="hero-description fade-up fade-up-delay-2">
+          I help <strong>coaches, wedding planners, clinics, and consultants</strong> get online fast.
+          No tech jargon, no 3-week timelines — just working websites and apps in <strong>3–5 days</strong>.
+          Based in India, working with clients worldwide.
+        </p>
+        <div class="hero-buttons fade-up fade-up-delay-3">
+          <a href="https://wa.me/917703824378" target="_blank" class="btn-primary" style="text-decoration:none;">
+            <i class="fa-brands fa-whatsapp"></i> Chat on WhatsApp
+          </a>
+          <button class="btn-secondary" onclick="scrollToSection('projects')">
+            View My Work
+          </button>
+        </div>
+        <div class="hero-stats fade-up fade-up-delay-4">
+          <div class="hero-stat">
+            <div class="hero-stat-number" data-count="5">0</div>
+            <div class="hero-stat-label">Projects Delivered</div>
+          </div>
+          <div class="hero-stat">
+            <div class="hero-stat-number" data-count="3">0</div>
+            <div class="hero-stat-label">Days Average Launch</div>
+          </div>
+          <div class="hero-stat">
+            <div class="hero-stat-number" data-count="100">0</div>
+            <div class="hero-stat-label">% Client Satisfaction</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Marquee -->
+  <div class="marquee-section">
+    <div class="marquee-track">
+      <div class="marquee-item"><span>React</span><div class="sep"></div></div>
+      <div class="marquee-item"><span>Next.js</span><div class="sep"></div></div>
+      <div class="marquee-item"><span>Tailwind CSS</span><div class="sep"></div></div>
+      <div class="marquee-item"><span>Firebase</span><div class="sep"></div></div>
+      <div class="marquee-item"><span>Node.js</span><div class="sep"></div></div>
+      <div class="marquee-item"><span>React Native</span><div class="sep"></div></div>
+      <div class="marquee-item"><span>Razorpay</span><div class="sep"></div></div>
+      <div class="marquee-item"><span>UPI Integration</span><div class="sep"></div></div>
+      <div class="marquee-item"><span>Google Maps</span><div class="sep"></div></div>
+      <div class="marquee-item"><span>Stripe</span><div class="sep"></div></div>
+      <div class="marquee-item"><span>React</span><div class="sep"></div></div>
+      <div class="marquee-item"><span>Next.js</span><div class="sep"></div></div>
+      <div class="marquee-item"><span>Tailwind CSS</span><div class="sep"></div></div>
+      <div class="marquee-item"><span>Firebase</span><div class="sep"></div></div>
+      <div class="marquee-item"><span>Node.js</span><div class="sep"></div></div>
+      <div class="marquee-item"><span>React Native</span><div class="sep"></div></div>
+      <div class="marquee-item"><span>Razorpay</span><div class="sep"></div></div>
+      <div class="marquee-item"><span>UPI Integration</span><div class="sep"></div></div>
+      <div class="marquee-item"><span>Google Maps</span><div class="sep"></div></div>
+      <div class="marquee-item"><span>Stripe</span><div class="sep"></div></div>
+    </div>
+  </div>
+
+  <!-- Services -->
+  <section id="services">
+    <div class="container">
+      <div class="section-label fade-up">Services</div>
+      <div class="section-title fade-up">What I can do<br>for your business</div>
+      <p class="section-subtitle fade-up">End-to-end digital solutions built for speed, simplicity, and scale.</p>
+      <div class="services-grid">
+        <div class="service-card fade-up">
+          <div class="service-number">01</div>
+          <div class="service-icon"><i class="fa-solid fa-globe"></i></div>
+          <div class="service-title">Business Websites</div>
+          <div class="service-desc">Fast, SEO-friendly websites that load in under 2 seconds and rank on Google. Built with Next.js and Tailwind for clean, professional designs.</div>
+        </div>
+        <div class="service-card fade-up fade-up-delay-1">
+          <div class="service-number">02</div>
+          <div class="service-icon"><i class="fa-solid fa-mobile-screen-button"></i></div>
+          <div class="service-title">Mobile Apps</div>
+          <div class="service-desc">Cross-platform iOS & Android apps using React Native. One codebase, half the cost, twice the speed. Perfect for delivery, booking, and community apps.</div>
+        </div>
+        <div class="service-card fade-up fade-up-delay-2">
+          <div class="service-number">03</div>
+          <div class="service-icon"><i class="fa-solid fa-credit-card"></i></div>
+          <div class="service-title">Payment Integration</div>
+          <div class="service-desc">Razorpay, UPI, and Stripe integration for Indian and international payments. GST-compliant invoices, wallet systems, and subscription billing.</div>
+        </div>
+        <div class="service-card fade-up fade-up-delay-1">
+          <div class="service-number">04</div>
+          <div class="service-icon"><i class="fa-solid fa-database"></i></div>
+          <div class="service-title">Backend & Databases</div>
+          <div class="service-desc">Firebase-powered backends with real-time features, authentication, and cloud functions. No overhead, just what your project needs.</div>
+        </div>
+        <div class="service-card fade-up fade-up-delay-2">
+          <div class="service-number">05</div>
+          <div class="service-icon"><i class="fa-solid fa-bolt"></i></div>
+          <div class="service-title">APIs & Webhooks</div>
+          <div class="service-desc">Custom API development with Node.js. Connect your app to third-party services, automate workflows, and build robust integrations.</div>
+        </div>
+        <div class="service-card fade-up fade-up-delay-3">
+          <div class="service-number">06</div>
+          <div class="service-icon"><i class="fa-solid fa-compass"></i></div>
+          <div class="service-title">Location Features</div>
+          <div class="service-desc">Google Maps integration, geolocation tracking, route optimization. Essential for delivery, service booking, and community-based apps.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Projects -->
+  <section id="projects">
+    <div class="container">
+      <div class="section-label fade-up">Portfolio</div>
+      <div class="section-title fade-up">Projects I've built</div>
+      <p class="section-subtitle fade-up">Real projects for real businesses. Each one shipped in days, not weeks.</p>
+      <div class="projects-grid">
+        <div class="project-card fade-up">
+          <div class="project-image">
+            <img src="images/daily-fresh.png" alt="Daily Fresh" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';">
+            <div class="project-image-fallback" style="display:none;">🛒</div>
+          </div>
+          <div class="project-info">
+            <div class="project-tags">
+              <span class="project-tag">E-commerce</span>
+              <span class="project-tag">Mobile App</span>
+              <span class="project-tag">Payments</span>
+            </div>
+            <h3 class="project-title">Daily Fresh — Meat Delivery</h3>
+            <p class="project-desc">Built for a Kolkata meat shop. Customers order chicken & mutton online, pay via Razorpay, track delivery in real-time.</p>
+            <div class="project-tech">React Native · Firebase · Razorpay</div>
+          </div>
+        </div>
+        <div class="project-card fade-up">
+          <div class="project-image">
+            <img src="images/hormone-harmony.png" alt="Hormone Harmony" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';">
+            <div class="project-image-fallback" style="display:none;">🏥</div>
+          </div>
+          <div class="project-info">
+            <div class="project-tags">
+              <span class="project-tag">Healthtech</span>
+              <span class="project-tag">Dashboard</span>
+              <span class="project-tag">AI-Powered</span>
+            </div>
+            <h3 class="project-title">Hormone Harmony — PCOS Clinic</h3>
+            <p class="project-desc">AI clinical intake system for a Delhi PCOS clinic. Patients fill smart forms, doctors see analytics, clinic saves 10+ hours/week.</p>
+            <div class="project-tech">React · Next.js · Tailwind CSS</div>
+            <a href="https://hormone-harmony-pro.netlify.app" target="_blank" class="project-link">Live Demo <i class="fa-solid fa-arrow-right"></i></a>
+          </div>
+        </div>
+        <div class="project-card fade-up">
+          <div class="project-image">
+            <img src="images/blood-donation.png" alt="Blood Donation" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';">
+            <div class="project-image-fallback" style="display:none;">🩸</div>
+          </div>
+          <div class="project-info">
+            <div class="project-tags">
+              <span class="project-tag">Booking</span>
+              <span class="project-tag">Maps</span>
+              <span class="project-tag">Community</span>
+            </div>
+            <h3 class="project-title">Blood Donation Platform</h3>
+            <p class="project-desc">Connects blood donors with hospitals. Donors book appointments, hospitals see real-time availability, lives get saved faster.</p>
+            <div class="project-tech">React · Firebase · Google Maps</div>
+          </div>
+        </div>
+        <div class="project-card fade-up">
+          <div class="project-image">
+            <img src="images/scrap-pickup.png" alt="Scrap Pickup" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';">
+            <div class="project-image-fallback" style="display:none;">♻️</div>
+          </div>
+          <div class="project-info">
+            <div class="project-tags">
+              <span class="project-tag">Scheduling</span>
+              <span class="project-tag">Mobile App</span>
+              <span class="project-tag">Payments</span>
+            </div>
+            <h3 class="project-title">Scrap Pickup Service</h3>
+            <p class="project-desc">Waste-management app for a local recycler. Customers schedule pickups, track the truck, pay securely — all in one app.</p>
+            <div class="project-tech">React Native · OTP Auth · Location Services</div>
+          </div>
+        </div>
+        <div class="project-card fade-up">
+          <div class="project-image">
+            <img src="images/payment-app.png" alt="Payment App" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';">
+            <div class="project-image-fallback" style="display:none;">💳</div>
+          </div>
+          <div class="project-info">
+            <div class="project-tags">
+              <span class="project-tag">Fintech</span>
+              <span class="project-tag">UPI</span>
+              <span class="project-tag">Wallet</span>
+            </div>
+            <h3 class="project-title">Payment & Fintech App</h3>
+            <p class="project-desc">QR payments, in-app wallet, bill payments — built for Indian users with UPI integration and Razorpay checkout.</p>
+            <div class="project-tech">React Native · UPI Integration · Razorpay</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Stats -->
+  <section class="stats-section">
+    <div class="container">
+      <div class="stats-grid">
+        <div class="stat-item fade-up">
+          <div class="stat-number" data-count="5">0</div>
+          <div class="stat-label">Projects Shipped</div>
+        </div>
+        <div class="stat-item fade-up fade-up-delay-1">
+          <div class="stat-number" data-count="3">0</div>
+          <div class="stat-label">Day Average Delivery</div>
+        </div>
+        <div class="stat-item fade-up fade-up-delay-2">
+          <div class="stat-number" data-count="100">0</div>
+          <div class="stat-label">% Client Satisfaction</div>
+        </div>
+        <div class="stat-item fade-up fade-up-delay-3">
+          <div class="stat-number" data-count="2">0</div>
+          <div class="stat-label">Countries Served</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Process -->
+  <section id="process">
+    <div class="container">
+      <div class="section-label fade-up">Process</div>
+      <div class="section-title fade-up">How we work<br>together</div>
+      <p class="section-subtitle fade-up">Simple, transparent, and fast. No surprises, no hidden costs.</p>
+      <div class="process-grid">
+        <div class="process-step fade-up">
+          <div class="process-number">1</div>
+          <h3 class="process-title">We Chat</h3>
+          <p class="process-desc">You tell me about your business over WhatsApp or a quick call. No forms, no questionnaires.</p>
+        </div>
+        <div class="process-step fade-up fade-up-delay-1">
+          <div class="process-number">2</div>
+          <h3 class="process-title">I Propose</h3>
+          <p class="process-desc">You get 2 design options and a fixed price in 24 hours. No hidden costs, no surprises.</p>
+        </div>
+        <div class="process-step fade-up fade-up-delay-2">
+          <div class="process-number">3</div>
+          <h3 class="process-title">I Build</h3>
+          <p class="process-desc">3–5 days of focused work. I share previews, you give feedback, we refine together.</p>
+        </div>
+        <div class="process-step fade-up fade-up-delay-3">
+          <div class="process-number">4</div>
+          <h3 class="process-title">You Launch</h3>
+          <p class="process-desc">Site goes live. I teach you how to update it. You stay focused on your business, not tech.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Tech Stack -->
+  <section id="tech">
+    <div class="container">
+      <div class="section-label fade-up">Toolkit</div>
+      <div class="section-title fade-up">What I actually use</div>
+      <p class="section-subtitle fade-up">Modern tools, proven results. Here's my everyday stack.</p>
+      <div class="tech-grid">
+        <div class="tech-card fade-up">
+          <div class="tech-icon"><i class="fa-brands fa-react"></i></div>
+          <div class="tech-name">React & Next.js</div>
+          <div class="tech-desc">For fast, modern websites that load in under 2 seconds and rank on Google.</div>
+        </div>
+        <div class="tech-card fade-up fade-up-delay-1">
+          <div class="tech-icon"><i class="fa-brands fa-css3-alt"></i></div>
+          <div class="tech-name">Tailwind CSS</div>
+          <div class="tech-desc">For clean, mobile-first designs that look professional on every screen.</div>
+        </div>
+        <div class="tech-card fade-up fade-up-delay-2">
+          <div class="tech-icon"><i class="fa-solid fa-fire"></i></div>
+          <div class="tech-name">Firebase</div>
+          <div class="tech-desc">For login systems, databases, and real-time features — no backend from scratch.</div>
+        </div>
+        <div class="tech-card fade-up fade-up-delay-3">
+          <div class="tech-icon"><i class="fa-brands fa-node-js"></i></div>
+          <div class="tech-name">Node.js</div>
+          <div class="tech-desc">For APIs, payment webhooks, and custom backend when projects need it.</div>
+        </div>
+        <div class="tech-card fade-up">
+          <div class="tech-icon"><i class="fa-brands fa-stripe-s"></i></div>
+          <div class="tech-name">Razorpay & Stripe</div>
+          <div class="tech-desc">For Indian and international payments — UPI, cards, wallets, subscriptions.</div>
+        </div>
+        <div class="tech-card fade-up fade-up-delay-1">
+          <div class="tech-icon"><i class="fa-solid fa-mobile-screen"></i></div>
+          <div class="tech-name">React Native</div>
+          <div class="tech-desc">For iOS & Android apps using one codebase — half the cost, twice the speed.</div>
+        </div>
+        <div class="tech-card fade-up fade-up-delay-2">
+          <div class="tech-icon"><i class="fa-solid fa-map"></i></div>
+          <div class="tech-name">Google Maps</div>
+          <div class="tech-desc">Location tracking, route optimization, and geofencing for delivery apps.</div>
+        </div>
+        <div class="tech-card fade-up fade-up-delay-3">
+          <div class="tech-icon"><i class="fa-solid fa-shield-halved"></i></div>
+          <div class="tech-name">Auth & Security</div>
+          <div class="tech-desc">OTP, JWT, OAuth — secure authentication for your users and data.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Pricing -->
+  <section id="pricing">
+    <div class="container">
+      <div class="section-label fade-up">Pricing</div>
+      <div class="section-title fade-up">Honest pricing,<br>no surprises</div>
+      <p class="section-subtitle fade-up">Fixed prices. No hourly billing. You know the cost before we start.</p>
+      <div class="pricing-grid">
+        <div class="pricing-card fade-up">
+          <div class="pricing-label">Starter</div>
+          <div class="pricing-name">Landing Page</div>
+          <div class="pricing-price">₹25,000 <span>/ project</span></div>
+          <div class="pricing-desc">Perfect for coaches, consultants, and service providers who need a professional online presence.</div>
+          <ul class="pricing-features">
+            <li><i class="fa-solid fa-check"></i> Single-page responsive website</li>
+            <li><i class="fa-solid fa-check"></i> Contact form integration</li>
+            <li><i class="fa-solid fa-check"></i> SEO optimization</li>
+            <li><i class="fa-solid fa-check"></i> 3-day delivery</li>
+            <li><i class="fa-solid fa-check"></i> 1 round of revisions</li>
+          </ul>
+          <button class="pricing-btn pricing-btn-outline" onclick="window.open('https://wa.me/917703824378', '_blank')">Get Started</button>
+        </div>
+        <div class="pricing-card featured fade-up fade-up-delay-1">
+          <div class="pricing-label">Most Popular</div>
+          <div class="pricing-name">Full Website</div>
+          <div class="pricing-price">₹55,000 <span>/ project</span></div>
+          <div class="pricing-desc">Multi-page business websites with blog, booking, or e-commerce features. For growing businesses.</div>
+          <ul class="pricing-features">
+            <li><i class="fa-solid fa-check"></i> Multi-page responsive website</li>
+            <li><i class="fa-solid fa-check"></i> CMS or blog integration</li>
+            <li><i class="fa-solid fa-check"></i> Payment integration</li>
+            <li><i class="fa-solid fa-check"></i> 5-7 day delivery</li>
+            <li><i class="fa-solid fa-check"></i> 2 rounds of revisions</li>
+            <li><i class="fa-solid fa-check"></i> 30 days post-launch support</li>
+          </ul>
+          <button class="pricing-btn pricing-btn-filled" onclick="window.open('https://wa.me/917703824378', '_blank')">Get Started</button>
+        </div>
+        <div class="pricing-card fade-up fade-up-delay-2">
+          <div class="pricing-label">Enterprise</div>
+          <div class="pricing-name">Web / Mobile App</div>
+          <div class="pricing-price">₹1,20,000+ <span>/ project</span></div>
+          <div class="pricing-desc">Full-stack apps with authentication, databases, real-time features, and third-party integrations.</div>
+          <ul class="pricing-features">
+            <li><i class="fa-solid fa-check"></i> Full-stack web or mobile app</li>
+            <li><i class="fa-solid fa-check"></i> User authentication & roles</li>
+            <li><i class="fa-solid fa-check"></i> Database & real-time features</li>
+            <li><i class="fa-solid fa-check"></i> Custom timeline</li>
+            <li><i class="fa-solid fa-check"></i> Unlimited revisions during build</li>
+            <li><i class="fa-solid fa-check"></i> 60 days post-launch support</li>
+          </ul>
+          <button class="pricing-btn pricing-btn-outline" onclick="window.open('https://wa.me/917703824378', '_blank')">Let's Talk</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Trust Section (replaces fake testimonials) -->
+  <section id="trust" class="trust-section">
+    <div class="container">
+      <div class="section-label fade-up">Why Me</div>
+      <div class="section-title fade-up">5+ Projects Shipped.<br>Now Taking Direct Clients.</div>
+      <p class="section-subtitle fade-up">Every project here was built for a real business with real users, real payments, and real results. I'm now taking direct clients — and I bring the same speed and quality to every new project.</p>
+        <div class="trust-photo-wrap fade-up">
+          <img src="images/shivani.jpg" alt="Shivani Gupta — React Developer" class="trust-photo">
+          <div class="trust-photo-text">
+            <h3>Shivani Gupta</h3>
+            <p>React & React Native developer based in India. I build fast, modern websites and mobile apps for small businesses — shipped in 3–5 days, not weeks.</p>
+          </div>
+        </div>
+      <div class="trust-grid">
+        <div class="trust-card fade-up">
+          <div class="trust-icon"><i class="fa-solid fa-rocket"></i></div>
+          <div class="trust-title">5+ Projects Shipped</div>
+          <div class="trust-desc">Meat delivery apps, health dashboards, blood donation platforms, fintech apps — all built from scratch and deployed to production.</div>
+          <div class="trust-highlight">100% real projects</div>
+        </div>
+        <div class="trust-card fade-up fade-up-delay-1">
+          <div class="trust-icon"><i class="fa-solid fa-clock"></i></div>
+          <div class="trust-title">3–5 Day Delivery</div>
+          <div class="trust-desc">I don't do 3-week timelines unless there's a clear reason. Small businesses need to move fast, and so do I.</div>
+          <div class="trust-highlight">Deadline guaranteed</div>
+        </div>
+        <div class="trust-card fade-up">
+          <div class="trust-icon"><i class="fa-solid fa-indian-rupee-sign"></i></div>
+          <div class="trust-title">Built for India</div>
+          <div class="trust-desc">Razorpay, UPI, GST-compliant invoices, Hindi/English support — I understand what Indian businesses actually need.</div>
+          <div class="trust-highlight">Local expertise</div>
+        </div>
+        <div class="trust-card fade-up fade-up-delay-1">
+          <div class="trust-icon"><i class="fa-solid fa-handshake"></i></div>
+          <div class="trust-title">Direct & Transparent</div>
+          <div class="trust-desc">You talk to me directly — no account managers, no hidden fees. Fixed prices, clear timelines, honest communication.</div>
+          <div class="trust-highlight">No agency overhead</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA Banner -->
+  <section class="cta-banner">
+    <div class="container">
+      <h2 class="fade-up">Ready to get your<br>business online?</h2>
+      <p class="fade-up fade-up-delay-1">Let's have a quick chat. No sales pitch, no pressure — just honest advice on what your business needs.</p>
+      <a href="https://wa.me/917703824378" target="_blank" class="btn-primary fade-up fade-up-delay-2" style="display: inline-flex; text-decoration:none;">
+        <i class="fa-brands fa-whatsapp"></i> Start a Conversation
+      </a>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq">
+    <div class="container">
+      <div class="container-narrow">
+        <div class="section-label fade-up">FAQ</div>
+        <div class="section-title fade-up">Common questions</div>
+        <p class="section-subtitle fade-up">Everything you need to know before we start working together.</p>
+        <div class="faq-list">
+          <div class="faq-item fade-up">
+            <button class="faq-question">
+              How fast can I get my project delivered?
+              <span class="faq-icon">+</span>
+            </button>
+            <div class="faq-answer">
+              <div class="faq-answer-inner">Most projects are delivered in 3–5 business days. For larger app projects, the timeline is discussed upfront and agreed upon before we start. I don't do 3-week projects unless there's a clear reason for it.</div>
+            </div>
+          </div>
+          <div class="faq-item fade-up">
+            <button class="faq-question">
+              Do you work with international clients?
+              <span class="faq-icon">+</span>
+            </button>
+            <div class="faq-answer">
+              <div class="faq-answer-inner">Yes! I'm based in India but work with clients in the US, UK, UAE, Singapore, and more. I'm flexible with time zones and communicate via WhatsApp, email, or video calls.</div>
+            </div>
+          </div>
+          <div class="faq-item fade-up">
+            <button class="faq-question">
+              What if I'm not satisfied with the design?
+              <span class="faq-icon">+</span>
+            </button>
+            <div class="faq-answer">
+              <div class="faq-answer-inner">I share previews during the build process so you see progress in real-time. Each package includes revision rounds. My goal is for you to love the final product — I don't stop until you're happy.</div>
+            </div>
+          </div>
+          <div class="faq-item fade-up">
+            <button class="faq-question">
+              Can you handle payments in INR and USD?
+              <span class="faq-icon">+</span>
+            </button>
+            <div class="faq-answer">
+              <div class="faq-answer-inner">Absolutely. I accept payments via UPI, bank transfer (India), and PayPal/Wise (international). I can also set up Razorpay, Stripe, or other payment gateways for your business website.</div>
+            </div>
+          </div>
+          <div class="faq-item fade-up">
+            <button class="faq-question">
+              Do you provide post-launch support?
+              <span class="faq-icon">+</span>
+            </button>
+            <div class="faq-answer">
+              <div class="faq-answer-inner">Yes! Every project comes with post-launch support (30–60 days depending on package). I also teach you how to make basic updates yourself. For ongoing maintenance, we can discuss a retainer.</div>
+            </div>
+          </div>
+          <div class="faq-item fade-up">
+            <button class="faq-question">
+              Can I update the website myself after launch?
+              <span class="faq-icon">+</span>
+            </button>
+            <div class="faq-answer">
+              <div class="faq-answer-inner">That depends on the project. For websites, I build with easy-to-use CMS or admin panels so you can update content, add blog posts, and manage orders yourself. For apps, I provide documentation and can train your team.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section id="contact" class="contact-section">
+    <div class="container">
+      <div class="contact-grid">
+        <div class="contact-info">
+          <div class="section-label fade-up">Contact</div>
+          <h2 class="fade-up">Let's talk<br>about your<br>project.</h2>
+          <p class="contact-desc fade-up">Tell me what you need. I'll reply within 24 hours with a clear plan and price. No obligation, no sales pitch. Just honest advice on whether I can help.</p>
+          <div class="contact-links fade-up">
+            <a href="mailto:gupta.shivani7896@gmail.com" class="contact-link">
+              <div class="contact-link-icon"><i class="fa-solid fa-envelope"></i></div>
+              gupta.shivani7896@gmail.com
+            </a>
+            <a href="https://wa.me/917703824378" target="_blank" class="contact-link">
+              <div class="contact-link-icon"><i class="fa-brands fa-whatsapp"></i></div>
+              Chat on WhatsApp
+            </a>
+            <a href="#" class="contact-link">
+              <div class="contact-link-icon"><i class="fa-solid fa-location-dot"></i></div>
+              India — working with clients worldwide
+            </a>
+          </div>
+          <div class="fade-up">
+            <div class="availability">
+              <span class="availability-dot"></span>
+              <span class="availability-text">Currently available for projects</span>
+            </div>
+          </div>
+        </div>
+        <div class="fade-up">
+          <form class="contact-form" id="contactForm" action="https://api.web3forms.com/submit" method="POST">
+            <input type="hidden" name="access_key" value="c2910f43-4c44-433c-a755-39afef462bce">
+            <input type="hidden" name="redirect" value="https://shivani-gupta-dev.netlify.app/thanks.html">
+            <input type="hidden" name="subject" value="New Portfolio Inquiry from shivani-gupta-dev.netlify.app">
+            <input type="checkbox" name="botcheck" style="display:none;">
+            <div class="form-row">
+              <div class="form-group">
+                <label class="form-label">Your Name *</label>
+                <input type="text" name="name" class="form-input" placeholder="Priya Sharma" required>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Email *</label>
+                <input type="email" name="email" class="form-input" placeholder="you@example.com" required>
+              </div>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Business Type *</label>
+              <select name="business_type" class="form-select" required>
+                <option value="" disabled selected>What kind of business?</option>
+                <option>Coaching / Consulting</option>
+                <option>Healthcare / Clinic</option>
+                <option>E-commerce / Retail</option>
+                <option>Restaurant / Food Service</option>
+                <option>Real Estate</option>
+                <option>Education</option>
+                <option>Other</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label">What Do You Need? *</label>
+              <select name="project_type" class="form-select" required>
+                <option value="" disabled selected>Select project type</option>
+                <option>Landing Page / Website</option>
+                <option>Full Business Website</option>
+                <option>Mobile App (iOS & Android)</option>
+                <option>E-commerce Site</option>
+                <option>Booking / Scheduling System</option>
+                <option>Custom Web Application</option>
+                <option>Not Sure Yet</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Tell Me More *</label>
+              <textarea name="message" class="form-textarea" placeholder="Briefly describe your project and any must-have features..." required></textarea>
+            </div>
+            <button type="submit" class="form-submit">Send Message <i class="fa-solid fa-arrow-right"></i></button>
+            <div class="form-status" id="formStatus"></div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-inner">
+        <div class="footer-text">© 2026 Shivani Gupta — React Developer · Built with care</div>
+        <div class="footer-links">
+          <a href="#projects">Work</a>
+          <a href="#tech">Tools</a>
+          <a href="#pricing">Pricing</a>
+          <a href="#contact">Contact</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Navbar scroll
+    const navbar = document.getElementById('navbar');
+    window.addEventListener('scroll', () => {
+      if (window.pageYOffset > 50) {
+        navbar.classList.add('scrolled');
+      } else {
+        navbar.classList.remove('scrolled');
+      }
+    });
+
+    // Mobile menu
+    const menuToggle = document.getElementById('menuToggle');
+    const mobileMenu = document.getElementById('mobileMenu');
+    const mobileClose = document.getElementById('mobileClose');
+
+    function openMobileMenu() {
+      mobileMenu.classList.add('active');
+      document.body.style.overflow = 'hidden';
+    }
+    function closeMobileMenu() {
+      mobileMenu.classList.remove('active');
+      document.body.style.overflow = '';
+    }
+
+    menuToggle.addEventListener('click', openMobileMenu);
+    mobileClose.addEventListener('click', closeMobileMenu);
+
+    // Smooth scroll
+    function scrollToSection(id) {
+      const el = document.getElementById(id);
+      if (el) {
+        const offset = 80;
+        const top = el.getBoundingClientRect().top + window.pageYOffset - offset;
+        window.scrollTo({ top: top, behavior: 'smooth' });
+      }
+    }
+    function scrollToTop() {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // Scroll animations
+    const fadeElements = document.querySelectorAll('.fade-up');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
+    fadeElements.forEach(el => observer.observe(el));
+
+    // Counter animation
+    function animateCounter(el) {
+      const target = parseInt(el.getAttribute('data-count'));
+      const duration = 2000;
+      const start = performance.now();
+      function update(currentTime) {
+        const elapsed = currentTime - start;
+        const progress = Math.min(elapsed / duration, 1);
+        const eased = 1 - Math.pow(1 - progress, 3);
+        const current = Math.floor(eased * target);
+        if (target >= 100) {
+          el.textContent = current + '%';
+        } else {
+          el.textContent = current + '+';
+        }
+        if (progress < 1) {
+          requestAnimationFrame(update);
+        } else {
+          if (target >= 100) {
+            el.textContent = target + '%';
+          } else {
+            el.textContent = target + '+';
+          }
+        }
+      }
+      requestAnimationFrame(update);
+    }
+
+    const counters = document.querySelectorAll('[data-count]');
+    const counterObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          animateCounter(entry.target);
+          counterObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.5 });
+    counters.forEach(counter => counterObserver.observe(counter));
+
+    // FAQ Accordion
+    const faqItems = document.querySelectorAll('.faq-item');
+    faqItems.forEach(item => {
+      const question = item.querySelector('.faq-question');
+      const answer = item.querySelector('.faq-answer');
+      const inner = item.querySelector('.faq-answer-inner');
+      question.addEventListener('click', () => {
+        const isActive = item.classList.contains('active');
+        faqItems.forEach(i => {
+          i.classList.remove('active');
+          i.querySelector('.faq-answer').style.maxHeight = '0';
+        });
+        if (!isActive) {
+          item.classList.add('active');
+          answer.style.maxHeight = inner.scrollHeight + 28 + 'px';
+        }
+      });
+    });
+
+    // Form submission
+    const contactForm = document.getElementById('contactForm');
+    const formStatus = document.getElementById('formStatus');
+    contactForm.addEventListener('submit', (e) => {
+      const submitBtn = contactForm.querySelector('.form-submit');
+      submitBtn.innerHTML = 'Sending... <i class="fa-solid fa-spinner fa-spin"></i>';
+      submitBtn.disabled = true;
+      formStatus.textContent = '';
+    });
+
+    // Cursor glow (desktop)
+    const cursorGlow = document.getElementById('cursorGlow');
+    if (window.innerWidth > 768) {
+      document.addEventListener('mousemove', (e) => {
+        cursorGlow.style.left = e.clientX + 'px';
+        cursorGlow.style.top = e.clientY + 'px';
+      });
+    } else {
+      cursorGlow.style.display = 'none';
+    }
+  </script>
+</body>
+</html>

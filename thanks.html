@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Thank You — Shivani Gupta</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <style>
+    :root {
+      --black: #0a0a0a;
+      --white: #ffffff;
+      --gray-400: #a3a3a3;
+      --gray-500: #737373;
+      --gray-600: #525252;
+      --gray-700: #404040;
+      --gray-800: #262626;
+      --gray-900: #171717;
+      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { font-size: 16px; }
+
+    body {
+      font-family: var(--font-sans);
+      background: var(--black);
+      color: var(--white);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 40px 24px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .check {
+      width: 80px; height: 80px;
+      background: var(--white);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2rem;
+      color: var(--black);
+      margin-bottom: 32px;
+      animation: scaleIn 0.5s ease;
+    }
+    @keyframes scaleIn {
+      from { transform: scale(0); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+
+    h1 {
+      font-size: 2.5rem;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      margin-bottom: 16px;
+    }
+
+    p {
+      color: var(--gray-400);
+      font-size: 1.1rem;
+      max-width: 420px;
+      line-height: 1.6;
+      margin-bottom: 40px;
+    }
+
+    .details {
+      background: var(--gray-900);
+      border: 1px solid var(--gray-800);
+      border-radius: 16px;
+      padding: 32px;
+      max-width: 400px;
+      width: 100%;
+      margin-bottom: 32px;
+    }
+    .details-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 16px;
+      font-size: 14px;
+      color: var(--gray-400);
+    }
+    .details-item:last-child { margin-bottom: 0; }
+    .details-item i {
+      color: var(--gray-500);
+      width: 20px;
+    }
+
+    a.btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--white);
+      color: var(--black);
+      padding: 14px 32px;
+      border-radius: 100px;
+      font-size: 15px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: all 0.3s;
+    }
+    a.btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 30px rgba(255,255,255,0.15);
+    }
+
+    .footer-text {
+      margin-top: 48px;
+      font-size: 13px;
+      color: var(--gray-600);
+    }
+  </style>
+</head>
+<body>
+  <div class="check"><i class="fa-solid fa-check"></i></div>
+  <h1>Message Sent!</h1>
+  <p>Thanks for reaching out. I'll get back to you within 24 hours with a clear plan and price.</p>
+  <div class="details">
+    <div class="details-item">
+      <i class="fa-solid fa-clock"></i>
+      <span>Response time: within 24 hours</span>
+    </div>
+    <div class="details-item">
+      <i class="fa-solid fa-envelope"></i>
+      <span>Check your inbox (and spam folder)</span>
+    </div>
+    <div class="details-item">
+      <i class="fa-brands fa-whatsapp"></i>
+      <span>Prefer WhatsApp? Message me anytime</span>
+    </div>
+  </div>
+  <a href="index.html" class="btn">
+    <i class="fa-solid fa-arrow-left"></i> Back to Portfolio
+  </a>
+  <div class="footer-text">© 2026 Shivani Gupta — React Developer</div>
+</body>
+</html>
